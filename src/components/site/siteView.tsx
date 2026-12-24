@@ -4,6 +4,7 @@ import { Footer } from "./Footer";
 import { HeroSection } from "./heroSection";
 import { FilosofieSection } from "./filosofieSection";
 import { BarsSection } from "./barsSection";
+import { PrijsSection } from "./prijsSection";
 import { PijlersSection } from "./pijlersSection";
 import { EventsSection } from "./eventsSection";
 import { ProostSection } from "./proostSection";
@@ -80,6 +81,7 @@ export function SiteView() {
         <HeroSection heroRef={heroRef} />
         <FilosofieSection />
         <BarsSection />
+        <PrijsSection />
         <PijlersSection />
         <EventsSection />
         <ProostSection />
