@@ -9,8 +9,32 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WijnbarRouteImport } from './routes/wijnbar'
+import { Route as SpeciaalbierbarRouteImport } from './routes/speciaalbierbar'
+import { Route as CocktailWorkshopsRouteImport } from './routes/cocktail-workshops'
+import { Route as CocktailCateringRouteImport } from './routes/cocktail-catering'
 import { Route as IndexRouteImport } from './routes/index'
 
+const WijnbarRoute = WijnbarRouteImport.update({
+  id: '/wijnbar',
+  path: '/wijnbar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpeciaalbierbarRoute = SpeciaalbierbarRouteImport.update({
+  id: '/speciaalbierbar',
+  path: '/speciaalbierbar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CocktailWorkshopsRoute = CocktailWorkshopsRouteImport.update({
+  id: '/cocktail-workshops',
+  path: '/cocktail-workshops',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CocktailCateringRoute = CocktailCateringRouteImport.update({
+  id: '/cocktail-catering',
+  path: '/cocktail-catering',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +43,88 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cocktail-catering': typeof CocktailCateringRoute
+  '/cocktail-workshops': typeof CocktailWorkshopsRoute
+  '/speciaalbierbar': typeof SpeciaalbierbarRoute
+  '/wijnbar': typeof WijnbarRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cocktail-catering': typeof CocktailCateringRoute
+  '/cocktail-workshops': typeof CocktailWorkshopsRoute
+  '/speciaalbierbar': typeof SpeciaalbierbarRoute
+  '/wijnbar': typeof WijnbarRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cocktail-catering': typeof CocktailCateringRoute
+  '/cocktail-workshops': typeof CocktailWorkshopsRoute
+  '/speciaalbierbar': typeof SpeciaalbierbarRoute
+  '/wijnbar': typeof WijnbarRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/cocktail-catering'
+    | '/cocktail-workshops'
+    | '/speciaalbierbar'
+    | '/wijnbar'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/cocktail-catering'
+    | '/cocktail-workshops'
+    | '/speciaalbierbar'
+    | '/wijnbar'
+  id:
+    | '__root__'
+    | '/'
+    | '/cocktail-catering'
+    | '/cocktail-workshops'
+    | '/speciaalbierbar'
+    | '/wijnbar'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CocktailCateringRoute: typeof CocktailCateringRoute
+  CocktailWorkshopsRoute: typeof CocktailWorkshopsRoute
+  SpeciaalbierbarRoute: typeof SpeciaalbierbarRoute
+  WijnbarRoute: typeof WijnbarRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/wijnbar': {
+      id: '/wijnbar'
+      path: '/wijnbar'
+      fullPath: '/wijnbar'
+      preLoaderRoute: typeof WijnbarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/speciaalbierbar': {
+      id: '/speciaalbierbar'
+      path: '/speciaalbierbar'
+      fullPath: '/speciaalbierbar'
+      preLoaderRoute: typeof SpeciaalbierbarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cocktail-workshops': {
+      id: '/cocktail-workshops'
+      path: '/cocktail-workshops'
+      fullPath: '/cocktail-workshops'
+      preLoaderRoute: typeof CocktailWorkshopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cocktail-catering': {
+      id: '/cocktail-catering'
+      path: '/cocktail-catering'
+      fullPath: '/cocktail-catering'
+      preLoaderRoute: typeof CocktailCateringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +137,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CocktailCateringRoute: CocktailCateringRoute,
+  CocktailWorkshopsRoute: CocktailWorkshopsRoute,
+  SpeciaalbierbarRoute: SpeciaalbierbarRoute,
+  WijnbarRoute: WijnbarRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

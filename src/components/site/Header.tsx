@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 import { LogoMark } from "./logoMark";
 import { useThema } from "./themeContext";
@@ -36,6 +37,20 @@ const ctaVastStijl: CSSProperties = {
   letterSpacing: "0.04em",
   transition: "all 0.35s cubic-bezier(0.22,1,0.36,1)",
 };
+
+
+/**
+ * Ankers naar homepage-secties werken alleen op de homepage zelf;
+ * op dienstpagina's wijzen ze naar de homepage (contact staat ook op de pagina).
+ */
+function useNavItems() {
+  const { pathname } = useLocation();
+  const opHome = pathname === "/";
+  return nav.map((item) => ({
+    ...item,
+    href: opHome || item.href === "#contact" ? item.href : `/${item.href}`,
+  }));
+}
 
 function ThemaKnop() {
   const { thema, wisselThema } = useThema();
@@ -90,9 +105,10 @@ function ThemaKnop() {
 }
 
 function Logo() {
+  const { pathname } = useLocation();
   return (
     <a
-      href="#"
+      href={pathname === "/" ? "#" : "/"}
       className="wb-logo-header"
       style={{ display: "flex", alignItems: "center", gap: "12px" }}
     >
@@ -171,6 +187,7 @@ function BurgerKnop({ open, onClick }: { open: boolean; onClick: () => void }) {
 }
 
 function MobielMenu({ onSluit }: { onSluit: () => void }) {
+  const navItems = useNavItems();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onSluit();
@@ -251,7 +268,7 @@ function MobielMenu({ onSluit }: { onSluit: () => void }) {
           padding: "0 28px",
         }}
       >
-        {nav.map((item) => (
+        {navItems.map((item) => (
           <a
             key={item.href}
             href={item.href}
@@ -325,6 +342,7 @@ function HeaderRij({
   menuOpen: boolean;
   onMenu: () => void;
 }) {
+  const navItems = useNavItems();
   return (
     <div style={rijStijl}>
       <Logo />
@@ -339,7 +357,7 @@ function HeaderRij({
           letterSpacing: "0.04em",
         }}
       >
-        {nav.map((item) => (
+        {navItems.map((item) => (
           <a
             key={item.href}
             href={item.href}

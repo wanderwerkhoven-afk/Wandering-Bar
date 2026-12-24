@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { useLocation } from "@tanstack/react-router";
 import { LogoMark } from "./logoMark";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "./siteIcons";
 
@@ -45,6 +46,8 @@ const eventLinks = [
 ];
 
 export function Footer() {
+  const { pathname } = useLocation();
+  const prefix = pathname === "/" ? "" : "/";
   return (
     <footer
       style={{
@@ -125,7 +128,7 @@ export function Footer() {
           <ul style={lijstStijl}>
             {diensten.map((dienst) => (
               <li key={dienst}>
-                <a href="#diensten" className="wb-footer-link">
+                <a href={`${prefix}#diensten`} className="wb-footer-link">
                   {dienst}
                 </a>
               </li>
@@ -138,7 +141,7 @@ export function Footer() {
           <ul style={lijstStijl}>
             {eventLinks.map((label) => (
               <li key={label}>
-                <a href="#events" className="wb-footer-link">
+                <a href={`${prefix}#events`} className="wb-footer-link">
                   {label}
                 </a>
               </li>

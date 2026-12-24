@@ -25,6 +25,8 @@ type Dienst = {
   alt: string;
   icoon: ReactNode;
   reveal: string;
+  prijs: string;
+  href: string;
 };
 
 const diensten: Dienst[] = [
@@ -37,6 +39,8 @@ const diensten: Dienst[] = [
     alt: "Cocktail workshops",
     icoon: <ShakerIcon width="26" height="34" stroke={ACCENT} />,
     reveal: "0",
+    prijs: "vanaf € 39,50 p.p.",
+    href: "/cocktail-workshops",
   },
   {
     titel: "Cocktail catering",
@@ -51,6 +55,8 @@ const diensten: Dienst[] = [
       </CocktailGlasIcon>
     ),
     reveal: "90",
+    prijs: "vanaf € 795",
+    href: "/cocktail-catering",
   },
   {
     titel: "Luxe wijnbar",
@@ -61,6 +67,8 @@ const diensten: Dienst[] = [
     alt: "Luxe wijnbar",
     icoon: <WijnGlasIcon width="24" height="34" stroke={ACCENT} />,
     reveal: "0",
+    prijs: "vanaf € 37,50 p.p.",
+    href: "/wijnbar",
   },
   {
     titel: "Speciaalbier bar",
@@ -71,6 +79,8 @@ const diensten: Dienst[] = [
     alt: "Speciaalbier bar",
     icoon: <BierIcon width="30" height="34" stroke={ACCENT} />,
     reveal: "90",
+    prijs: "vanaf € 1.495",
+    href: "/speciaalbierbar",
   },
 ];
 
@@ -234,8 +244,19 @@ export function BarsSection() {
                 >
                   {dienst.tekst}
                 </p>
+                <p
+                  style={{
+                    margin: "20px 0 0 0",
+                    fontFamily: "'Grandstander', sans-serif",
+                    fontWeight: 900,
+                    fontSize: "24px",
+                    color: ACCENT,
+                  }}
+                >
+                  {dienst.prijs}
+                </p>
                 <a
-                  href="#contact"
+                  href={dienst.href}
                   className="wb-meer-link"
                   style={{
                     marginTop: "22px",
