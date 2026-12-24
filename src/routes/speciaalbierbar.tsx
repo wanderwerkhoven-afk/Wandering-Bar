@@ -8,7 +8,7 @@ export const Route = createFileRoute("/speciaalbierbar")({
       {
         name: "description",
         content:
-          "Mobiele speciaalbierbar met tapinstallatie en bierselectie op maat, van IPA tot tripel. Complete bar vanaf € 1.495 inclusief btw.",
+          "Mobiele speciaalbierbar met bierselectie op maat, van klassiek speciaalbier tot premium craft. Vanaf € 789 inclusief btw, alleen geopende flesjes en blikjes worden afgerekend.",
       },
     ],
   }),

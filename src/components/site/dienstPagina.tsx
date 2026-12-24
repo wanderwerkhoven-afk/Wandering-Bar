@@ -263,7 +263,7 @@ export const DIENSTEN: Record<DienstSleutel, DienstData> = {
       },
       {
         vraag: "Vanaf hoeveel gasten kan het?",
-        antwoord: "Vanaf 25 personen. Voor kleinere gezelschappen denken we graag mee over een passende invulling.",
+        antwoord: "Vanaf 20 personen. Voor kleinere gezelschappen denken we graag mee over een passende invulling.",
       },
       {
         vraag: "Zorgen jullie ook voor glaswerk?",
@@ -274,8 +274,8 @@ export const DIENSTEN: Record<DienstSleutel, DienstData> = {
   speciaalbierbar: {
     sleutel: "speciaalbierbar",
     naam: "Speciaalbier bar",
-    script: "van de tap",
-    badge: "Van de tap",
+    script: "proef het verschil",
+    badge: "Craft & klassiek",
     belofte:
       "Van frisse IPA's tot karaktervolle tripels: onze speciaalbierbar nodigt gasten uit om nieuwe favorieten te ontdekken, met een sfeervolle bar en gastvrije bediening.",
     img: beerImg,
@@ -286,7 +286,7 @@ export const DIENSTEN: Record<DienstSleutel, DienstData> = {
       "Verjaardagen voor echte bierliefhebbers",
     ],
     inbegrepen: [
-      "Mobiele bar met tapinstallatie",
+      "Mobiele bar met koeling",
       "Bierselectie op maat, van IPA tot tripel",
       "Passend glaswerk per bierstijl",
       "Gastvrije bediening die meedenkt en adviseert",
@@ -294,29 +294,37 @@ export const DIENSTEN: Record<DienstSleutel, DienstData> = {
     ],
     stappen: [
       { titel: "Vertel je plannen", tekst: "Aantal gasten, locatie en smaakvoorkeuren — dan stellen we de selectie samen." },
-      { titel: "Wij tappen in", tekst: "Wij plaatsen de bar en tapinstallatie en zorgen dat alles koud staat." },
+      { titel: "Wij zetten koud", tekst: "Wij plaatsen de bar, koelen de selectie en zorgen dat alles klaarstaat." },
       { titel: "Proosten", tekst: "Je gasten ontdekken nieuwe favorieten, wij schenken en adviseren." },
     ],
     prijsKop: "Wat kost een speciaalbierbar?",
     prijsIntro:
-      "Een vanaf-prijs voor de complete bar inclusief tap, glaswerk en bediening. De uiteindelijke prijs hangt af van het aantal gasten en de bierselectie.",
+      "Vaste componenten, geen verrassingen. De bieren serveren we per fles of blik — alleen wat open gaat, wordt afgerekend. Ongeopend gaat gewoon mee terug.",
     pakketten: [
       {
-        naam: "Speciaalbierbar",
-        prijs: "vanaf € 1.495",
-        voorWie: "Complete bar op locatie, inclusief bediening.",
-        punten: ["Tapinstallatie en baropstelling", "Bierselectie op maat", "Passend glaswerk", "Op- en afbouw inbegrepen"],
+        naam: "Bartenders",
+        prijs: "€ 60 / uur",
+        voorWie: "Hoofdbartender, minimum 2 uur service.",
+        punten: ["Extra bartender of assistent: € 45 per uur", "20–50 gasten: 1 bartender", "50–100 gasten: 2 bartenders", "100–150 gasten: 3 bartenders"],
+      },
+      {
+        naam: "Barpakket",
+        prijs: "€ 195",
+        voorWie: "Vast bedrag per event, ongeacht de groepsgrootte.",
+        punten: ["Mobiele bar en koeling", "Passend glaswerk per bierstijl", "Bierselectie op maat", "Op- en afbouw verzorgd"],
         uitgelicht: true,
       },
       {
-        naam: "Richtprijs per gast",
-        prijs: "€ 17,50–€ 19,50",
-        voorWie: "Per gast, afhankelijk van selectie en duur.",
-        punten: ["Meerdere bierstijlen van de tap", "Advies aan de bar", "Alcoholvrije opties mogelijk", "Combinatie met andere bars mogelijk"],
+        naam: "Bieren",
+        prijs: "vanaf € 3,95",
+        voorWie: "Per fles of blik, minimumafname 100 stuks.",
+        punten: ["Klassiek speciaalbier € 3,95 per stuk", "Premium craft € 5,95 per stuk", "Exclusief en barrel aged op aanvraag", "Alleen geopend wordt afgerekend"],
       },
     ],
     prijsNoten: [
-      "Rekenvoorbeeld: een speciaalbierbar voor 75 gasten kost circa € 1.695 inclusief btw.",
+      "Rekenvoorbeelden incl. btw: 30 gasten, 2 uur, 120 stuks klassiek = € 789.",
+      "50 gasten, 4 uur, 200 stuks: klassiek € 1.225, half klassiek en half premium € 1.425, volledig premium € 1.625.",
+      "Premium craft zijn bieren zoals La Chouffe en Moersleutel; klassiek is bijvoorbeeld blond, wit, tripel en IPA van toegankelijke brouwerijen. Alcoholvrije opties nemen we altijd mee.",
       REIS,
       REACTIE,
     ],
@@ -522,7 +530,7 @@ function PrijsBlok({ dienst }: { dienst: DienstData }) {
                     whiteSpace: "nowrap",
                   }}
                 >
-                  {dienst.sleutel === "partners" || dienst.sleutel === "cocktail-catering" ? "Vast per event" : "Meest gekozen"}
+                  {dienst.sleutel === "partners" || dienst.sleutel === "cocktail-catering" || dienst.sleutel === "speciaalbierbar" ? "Vast per event" : "Meest gekozen"}
                 </div>
               )}
               <h3 style={{ margin: 0, fontFamily: "'Grandstander', sans-serif", fontWeight: 800, textTransform: "uppercase", fontSize: "24px" }}>
