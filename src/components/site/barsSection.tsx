@@ -39,7 +39,7 @@ const diensten: Dienst[] = [
     alt: "Cocktail workshops",
     icoon: <ShakerIcon width="26" height="34" stroke={ACCENT} />,
     reveal: "0",
-    prijs: "vanaf € 39,50 p.p.",
+    prijs: "vanaf € 34,50 p.p.",
     href: "/cocktail-workshops",
   },
   {
