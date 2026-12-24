@@ -127,15 +127,15 @@ export const DIENSTEN: Record<DienstSleutel, DienstData> = {
       "Eén heldere prijs per persoon, inclusief alle ingrediënten en begeleiding. Hoe groter de groep, hoe lager de prijs per persoon.",
     pakketten: [
       {
-        naam: "Groep",
-        prijs: "€ 45 p.p.",
+        naam: "Kleine groep",
+        prijs: "€ 39,50 p.p.",
         voorWie: "Voor groepen van 10 tot 20 deelnemers.",
         punten: ["3 cocktails per persoon", "1,5 tot 2 uur begeleiding", "Alle ingrediënten en tools inbegrepen", "Receptenkaarten voor thuis"],
         uitgelicht: true,
       },
       {
         naam: "Grote groep",
-        prijs: "€ 39,50 p.p.",
+        prijs: "€ 34,50 p.p.",
         voorWie: "Vanaf 21 deelnemers.",
         punten: ["3 cocktails per persoon", "Extra bartender bij grote groepen", "Alle ingrediënten en tools inbegrepen", "Receptenkaarten voor thuis"],
       },
@@ -147,8 +147,8 @@ export const DIENSTEN: Record<DienstSleutel, DienstData> = {
       },
     ],
     prijsNoten: [
-      "Rekenvoorbeeld: een workshop met 15 deelnemers kost 15 × € 45 = € 675 inclusief btw.",
-      "Minimumbedrag circa € 450. " + REIS,
+      "Rekenvoorbeeld: een workshop met 15 deelnemers kost 15 × € 39,50 = € 592,50 inclusief btw.",
+      "Minimumbedrag circa € 395. " + REIS,
       REACTIE,
     ],
     faq: [
