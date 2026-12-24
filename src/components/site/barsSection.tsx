@@ -79,7 +79,7 @@ const diensten: Dienst[] = [
     alt: "Speciaalbier bar",
     icoon: <BierIcon width="30" height="34" stroke={ACCENT} />,
     reveal: "90",
-    prijs: "vanaf € 1.495",
+    prijs: "vanaf € 789",
     href: "/speciaalbierbar",
   },
 ];
