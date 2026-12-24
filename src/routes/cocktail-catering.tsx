@@ -8,7 +8,7 @@ export const Route = createFileRoute("/cocktail-catering")({
       {
         name: "description",
         content:
-          "Mobiele cocktailbar met bartenders op jouw locatie, vanuit Enkhuizen door heel Nederland. Pakketten vanaf € 795 inclusief btw, bar, glaswerk en ijs.",
+          "Mobiele cocktailbar met bartenders op jouw locatie, vanuit Enkhuizen door heel Nederland. Vanaf € 613 inclusief btw: bartenders per uur, vast barpakket en cocktails per stuk.",
       },
     ],
   }),

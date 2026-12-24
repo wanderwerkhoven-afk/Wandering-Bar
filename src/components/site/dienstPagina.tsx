@@ -16,7 +16,7 @@ const INK = "oklch(0.24 0.03 50)";
 const ACCENT = "oklch(0.55 0.11 70)";
 const GOUD_VAST = "var(--goud-vast, oklch(0.8 0.105 85))";
 
-export type DienstSleutel = "cocktail-catering" | "cocktail-workshops" | "wijnbar" | "speciaalbierbar";
+export type DienstSleutel = "cocktail-catering" | "cocktail-workshops" | "wijnbar" | "speciaalbierbar" | "partners";
 
 type Pakket = { naam: string; prijs: string; voorWie: string; punten: string[]; uitgelicht?: boolean };
 
@@ -71,13 +71,41 @@ export const DIENSTEN: Record<DienstSleutel, DienstData> = {
       { titel: "Wij schenken", tekst: "Wij bouwen op, schenken de hele avond en breken weer af. Jij viert mee." },
     ],
     prijsKop: "Wat kost een cocktailbar op locatie?",
-    prijsIntro: "",
-    prijsNoten: [],
+    prijsIntro:
+      "Geen pakketten met kleine lettertjes, maar drie vaste componenten. Zo reken je zelf uit wat jouw feest kost — en betaal je nooit voor meer dan je nodig hebt.",
+    pakketten: [
+      {
+        naam: "Bartenders",
+        prijs: "€ 60 / uur",
+        voorWie: "Hoofdbartender, minimum 2 uur service.",
+        punten: ["Extra bartender of assistent: € 45 per uur", "20–50 gasten: 1 bartender", "50–100 gasten: 2 bartenders", "100–150 gasten: 3 bartenders"],
+      },
+      {
+        naam: "Barpakket",
+        prijs: "€ 195",
+        voorWie: "Vast bedrag per event, ongeacht de groepsgrootte.",
+        punten: ["Mobiele bar en bartools", "Glaswerk en ijs inbegrepen", "Voorbereiding en menu op maat", "Op- en afbouw verzorgd"],
+        uitgelicht: true,
+      },
+      {
+        naam: "Cocktails",
+        prijs: "€ 5,95 / stuk",
+        voorWie: "Minimumafname 50 cocktails per event.",
+        punten: ["Verse ingrediënten en garnering inbegrepen", "Mocktails € 4,50 per stuk", "Menu afgestemd op jouw feest", "Extra cocktails altijd bij te boeken"],
+      },
+    ],
+    prijsNoten: [
+      "Rekenvoorbeelden incl. btw: 20–50 gasten vanaf € 613 (25 gasten, 2 uur, 50 cocktails); 50 gasten, 4 uur, 100 cocktails = € 1.030.",
+      "50–100 gasten vanaf € 1.000 (50 gasten, 2 uur, 100 cocktails, 2 bartenders); 90 gasten, 4 uur, 180 cocktails = € 1.686.",
+      "100–150 gasten vanaf € 1.685 (100 gasten, 2 uur, 200 cocktails, 3 bartenders); 150 gasten, 4 uur, 300 cocktails = € 2.580.",
+      REIS,
+      REACTIE,
+    ],
     faq: [
       {
         vraag: "Hoeveel cocktails rekenen jullie per gast?",
         antwoord:
-          "Gemiddeld 2 cocktails per gast voor een avond van circa 4 uur. Bij een kortere borrel is 1 tot 1,5 per gast meestal genoeg. Extra cocktails bijboeken kan altijd voor € 8,50 per stuk.",
+          "Gemiddeld 2 cocktails per gast voor een avond van circa 4 uur. Bij een kortere borrel is 1 tot 1,5 per gast meestal genoeg. Extra cocktails bijboeken kan altijd voor € 5,95 per stuk.",
       },
       {
         vraag: "Kan het ook alcoholvrij?",
@@ -129,14 +157,14 @@ export const DIENSTEN: Record<DienstSleutel, DienstData> = {
       {
         naam: "Kleine groep",
         prijs: "€ 39,50 p.p.",
-        voorWie: "Voor groepen van 10 tot 20 deelnemers.",
+        voorWie: "Voor groepen van 10 tot 19 deelnemers.",
         punten: ["3 cocktails per persoon", "1,5 tot 2 uur begeleiding", "Alle ingrediënten en tools inbegrepen", "Receptenkaarten voor thuis"],
         uitgelicht: true,
       },
       {
         naam: "Grote groep",
         prijs: "€ 34,50 p.p.",
-        voorWie: "Vanaf 21 deelnemers.",
+        voorWie: "Voor groepen van 20 tot 30 deelnemers.",
         punten: ["3 cocktails per persoon", "Extra bartender bij grote groepen", "Alle ingrediënten en tools inbegrepen", "Receptenkaarten voor thuis"],
       },
       {
@@ -155,7 +183,7 @@ export const DIENSTEN: Record<DienstSleutel, DienstData> = {
       {
         vraag: "Hoeveel deelnemers kunnen meedoen?",
         antwoord:
-          "Vanaf circa 10 deelnemers tot grote groepen. Bij meer dan 20 deelnemers zetten we een extra bartender in, zodat iedereen aan de beurt komt.",
+          "Van 10 tot 30 deelnemers. Vanaf 20 deelnemers zetten we een extra bartender in, zodat iedereen aan de beurt komt. Grotere groep? Vraag naar de mogelijkheden.",
       },
       {
         vraag: "Moet iedereen alcohol drinken?",
@@ -313,6 +341,84 @@ export const DIENSTEN: Record<DienstSleutel, DienstData> = {
       },
     ],
   },
+  partners: {
+    sleutel: "partners",
+    naam: "Voor partners",
+    script: "samen schenken",
+    badge: "Locaties & planners",
+    belofte:
+      "Een cocktailbar als verlengstuk van jouw locatie of eventconcept. Wij werken met vaste componenten en heldere partnerprijzen, zodat je zelf kunt offreren aan je klant — zonder nacalculatie en zonder verrassingen achteraf.",
+    img: cateringImg,
+    alt: "Cocktailbar op locatie voor partners",
+    voorWie: [
+      "Trouw- en feestlocaties die een cocktailbar willen aanbieden",
+      "Wedding- en eventplanners die één vaste partner zoeken",
+      "Horeca en cateraars die hun drankaanbod willen uitbreiden",
+    ],
+    inbegrepen: [
+      "Mobiele bar met bartools, glaswerk en ijs",
+      "Professionele bartenders, afgestemd op het aantal gasten",
+      "Maximaal 3 gepersonaliseerde cocktails per event",
+      "Voorbereiding, op- en afbouw volledig verzorgd",
+      "Vaste partnerprijzen excl. btw, vooraf bekend",
+    ],
+    stappen: [
+      { titel: "Vraag de prijslijst aan", tekst: "Je ontvangt onze partnerprijslijst met alle componenten en rekenvoorbeelden." },
+      { titel: "Offreer zelf", tekst: "Stel met de vaste componenten zelf een voorstel samen voor je klant." },
+      { titel: "Wij schenken", tekst: "Wij bouwen op, schenken de hele avond en breken weer af. Jij houdt de regie." },
+    ],
+    prijsKop: "Zo is de partnerprijs opgebouwd",
+    prijsIntro:
+      "Drie vaste componenten, meer is het niet. Zo weet je vooraf exact wat een event kost en kun je er je eigen marge op zetten. De exacte tarieven staan in de partnerprijslijst.",
+    pakketten: [
+      {
+        naam: "Bartenders",
+        prijs: "per uur",
+        voorWie: "Minimum 4 uur service per bartender.",
+        punten: ["Hoofdbartender als vast aanspreekpunt", "Extra bartender of assistent bij grotere groepen", "Bezetting afgestemd op aantal gasten", "Extra uur eenvoudig bij te boeken"],
+      },
+      {
+        naam: "Barpakket",
+        prijs: "vast bedrag",
+        voorWie: "Eén vast bedrag per event.",
+        punten: ["Mobiele bar en bartools", "Glaswerk en ijs inbegrepen", "Voorbereiding en menuontwikkeling", "Op- en afbouw verzorgd"],
+        uitgelicht: true,
+      },
+      {
+        naam: "Cocktails",
+        prijs: "per stuk",
+        voorWie: "Minimumafname 50 cocktails per event.",
+        punten: ["Maximaal 3 gepersonaliseerde cocktails", "Ingrediënten en garnering inbegrepen", "Mocktails tegen een lager tarief", "Geen nacalculatie achteraf"],
+      },
+    ],
+    prijsNoten: [
+      "Bezettingsadvies: 20–50 gasten 1 hoofdbartender, 50–100 gasten hoofdbartender plus extra bartender of assistent, 100–150 gasten met z'n drieën.",
+      "Alle partnerprijzen zijn excl. btw. Reiskosten binnen 40 km rond Enkhuizen zijn inbegrepen; daarbuiten rekenen we € 0,65 per km.",
+      "Vraag de partnerprijslijst aan via het formulier hieronder of mail naar info@wanderingbar.nl — je ontvangt hem binnen 2 werkdagen.",
+    ],
+    faq: [
+      {
+        vraag: "Waarom staan de partnerprijzen niet op de site?",
+        antwoord:
+          "Omdat jij er je eigen marge op moet kunnen zetten. De prijslijst delen we daarom alleen met locaties en planners die zich melden.",
+      },
+      {
+        vraag: "Kunnen de cocktails gepersonaliseerd worden?",
+        antwoord:
+          "Ja, we werken met maximaal 3 gepersonaliseerde cocktails per event. Dat houdt de doorloopsnelheid hoog en maakt het menu herkenbaar voor je gasten.",
+      },
+      {
+        vraag: "Wat is de minimumafname?",
+        antwoord:
+          "Minimaal 4 uur service per bartender en 50 cocktails per event, in verband met voorbereiding, transport en op- en afbouw.",
+      },
+      {
+        vraag: "Werken jullie ook onder onze naam?",
+        antwoord:
+          "Dat bespreken we graag. Vertel ons hoe je de samenwerking voor je ziet, dan kijken we wat past.",
+      },
+    ],
+  },
 };
 
 const container: CSSProperties = { maxWidth: "1240px", margin: "0 auto", padding: "0 28px" };
@@ -374,7 +480,7 @@ function PrijsBlok({ dienst }: { dienst: DienstData }) {
   return (
     <section id="prijzen" className="wb-sectie" style={{ ...sectieLicht, padding: "0 0 120px 0" }}>
       <div style={container}>
-        <p data-reveal="0" style={eyebrow}>{dienst.naam} · Prijzen</p>
+        <p data-reveal="0" style={eyebrow}>{dienst.naam} · {dienst.sleutel === "partners" ? "Prijsopbouw" : "Prijzen"}</p>
         <h2 data-reveal="80" style={{ ...kop, maxWidth: "760px" }}>{dienst.prijsKop}</h2>
         <p data-reveal="160" style={{ ...tekstStijl, maxWidth: "640px", margin: "24px 0 60px 0" }}>{dienst.prijsIntro}</p>
         <div
@@ -416,7 +522,7 @@ function PrijsBlok({ dienst }: { dienst: DienstData }) {
                     whiteSpace: "nowrap",
                   }}
                 >
-                  Meest gekozen
+                  {dienst.sleutel === "partners" || dienst.sleutel === "cocktail-catering" ? "Vast per event" : "Meest gekozen"}
                 </div>
               )}
               <h3 style={{ margin: 0, fontFamily: "'Grandstander', sans-serif", fontWeight: 800, textTransform: "uppercase", fontSize: "24px" }}>
@@ -453,7 +559,7 @@ function PrijsBlok({ dienst }: { dienst: DienstData }) {
                   color: pakket.uitgelicht ? GOUD_VAST : ACCENT,
                 }}
               >
-                Vraag een offerte aan <PijlRechts width="15" height="15" />
+                {dienst.sleutel === "partners" ? "Vraag de prijslijst aan" : "Vraag een offerte aan"} <PijlRechts width="15" height="15" />
               </a>
             </article>
           ))}
@@ -498,7 +604,7 @@ export function DienstPagina({ sleutel }: { sleutel: DienstSleutel }) {
   usePauzeerCssAnimaties(rootRef);
   useBodyThema(thema);
   const themaWaarde = useMemo(() => ({ thema, wisselThema }), [thema, wisselThema]);
-  const anderen = Object.values(DIENSTEN).filter((d) => d.sleutel !== sleutel);
+  const anderen = Object.values(DIENSTEN).filter((d) => d.sleutel !== sleutel && d.sleutel !== "partners");
 
   return (
     <ThemaContext.Provider value={themaWaarde}>
@@ -557,7 +663,7 @@ export function DienstPagina({ sleutel }: { sleutel: DienstSleutel }) {
                       letterSpacing: "0.04em",
                     }}
                   >
-                    Vraag een offerte aan <PijlRechts width="15" height="15" />
+                    {dienst.sleutel === "partners" ? "Vraag de partnerprijslijst aan" : "Vraag een offerte aan"} <PijlRechts width="15" height="15" />
                   </a>
                   <a
                     href="#prijzen"
@@ -574,7 +680,7 @@ export function DienstPagina({ sleutel }: { sleutel: DienstSleutel }) {
                       letterSpacing: "0.04em",
                     }}
                   >
-                    Bekijk de prijzen
+                    {dienst.sleutel === "partners" ? "Zo werkt het" : "Bekijk de prijzen"}
                   </a>
                 </div>
               </div>

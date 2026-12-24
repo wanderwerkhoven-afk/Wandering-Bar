@@ -8,7 +8,7 @@ export const Route = createFileRoute("/wijnbar")({
       {
         name: "description",
         content:
-          "Mobiele luxe wijnbar met zorgvuldig geselecteerde wijnen, passend glaswerk en persoonlijke service. € 37,50 per persoon voor 2 uur, inclusief btw.",
+          "Mobiele luxe wijnbar met zorgvuldig geselecteerde wijnen, passend glaswerk en persoonlijke service. € 29,50 per persoon voor 2 uur, vanaf 20 personen, inclusief btw.",
       },
     ],
   }),

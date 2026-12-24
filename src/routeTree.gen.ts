@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WijnbarRouteImport } from './routes/wijnbar'
 import { Route as SpeciaalbierbarRouteImport } from './routes/speciaalbierbar'
+import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as CocktailWorkshopsRouteImport } from './routes/cocktail-workshops'
 import { Route as CocktailCateringRouteImport } from './routes/cocktail-catering'
 import { Route as IndexRouteImport } from './routes/index'
@@ -23,6 +24,11 @@ const WijnbarRoute = WijnbarRouteImport.update({
 const SpeciaalbierbarRoute = SpeciaalbierbarRouteImport.update({
   id: '/speciaalbierbar',
   path: '/speciaalbierbar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnersRoute = PartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CocktailWorkshopsRoute = CocktailWorkshopsRouteImport.update({
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cocktail-catering': typeof CocktailCateringRoute
   '/cocktail-workshops': typeof CocktailWorkshopsRoute
+  '/partners': typeof PartnersRoute
   '/speciaalbierbar': typeof SpeciaalbierbarRoute
   '/wijnbar': typeof WijnbarRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cocktail-catering': typeof CocktailCateringRoute
   '/cocktail-workshops': typeof CocktailWorkshopsRoute
+  '/partners': typeof PartnersRoute
   '/speciaalbierbar': typeof SpeciaalbierbarRoute
   '/wijnbar': typeof WijnbarRoute
 }
@@ -60,6 +68,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/cocktail-catering': typeof CocktailCateringRoute
   '/cocktail-workshops': typeof CocktailWorkshopsRoute
+  '/partners': typeof PartnersRoute
   '/speciaalbierbar': typeof SpeciaalbierbarRoute
   '/wijnbar': typeof WijnbarRoute
 }
@@ -69,6 +78,7 @@ export interface FileRouteTypes {
     | '/'
     | '/cocktail-catering'
     | '/cocktail-workshops'
+    | '/partners'
     | '/speciaalbierbar'
     | '/wijnbar'
   fileRoutesByTo: FileRoutesByTo
@@ -76,6 +86,7 @@ export interface FileRouteTypes {
     | '/'
     | '/cocktail-catering'
     | '/cocktail-workshops'
+    | '/partners'
     | '/speciaalbierbar'
     | '/wijnbar'
   id:
@@ -83,6 +94,7 @@ export interface FileRouteTypes {
     | '/'
     | '/cocktail-catering'
     | '/cocktail-workshops'
+    | '/partners'
     | '/speciaalbierbar'
     | '/wijnbar'
   fileRoutesById: FileRoutesById
@@ -91,6 +103,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CocktailCateringRoute: typeof CocktailCateringRoute
   CocktailWorkshopsRoute: typeof CocktailWorkshopsRoute
+  PartnersRoute: typeof PartnersRoute
   SpeciaalbierbarRoute: typeof SpeciaalbierbarRoute
   WijnbarRoute: typeof WijnbarRoute
 }
@@ -109,6 +122,13 @@ declare module '@tanstack/react-router' {
       path: '/speciaalbierbar'
       fullPath: '/speciaalbierbar'
       preLoaderRoute: typeof SpeciaalbierbarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partners': {
+      id: '/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof PartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cocktail-workshops': {
@@ -139,6 +159,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CocktailCateringRoute: CocktailCateringRoute,
   CocktailWorkshopsRoute: CocktailWorkshopsRoute,
+  PartnersRoute: PartnersRoute,
   SpeciaalbierbarRoute: SpeciaalbierbarRoute,
   WijnbarRoute: WijnbarRoute,
 }

@@ -55,7 +55,7 @@ const diensten: Dienst[] = [
       </CocktailGlasIcon>
     ),
     reveal: "90",
-    prijs: "vanaf € 795",
+    prijs: "vanaf € 613",
     href: "/cocktail-catering",
   },
   {

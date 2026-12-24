@@ -133,6 +133,11 @@ export function Footer() {
                 </a>
               </li>
             ))}
+            <li>
+              <a href="/partners" className="wb-footer-link">
+                Voor partners
+              </a>
+            </li>
           </ul>
         </div>
 
