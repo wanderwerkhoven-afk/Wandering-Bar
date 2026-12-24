@@ -205,8 +205,8 @@ export const DIENSTEN: Record<DienstSleutel, DienstData> = {
     pakketten: [
       {
         naam: "Wijnbar",
-        prijs: "€ 37,50 p.p.",
-        voorWie: "2 uur service, vanaf 25 personen.",
+        prijs: "€ 29,50 p.p.",
+        voorWie: "2 uur service, vanaf 20 personen.",
         punten: ["Selectie van wijnen op maat", "Passend glaswerk", "Persoonlijke service aan de bar", "Op- en afbouw inbegrepen"],
         uitgelicht: true,
       },
@@ -218,7 +218,7 @@ export const DIENSTEN: Record<DienstSleutel, DienstData> = {
       },
     ],
     prijsNoten: [
-      "Rekenvoorbeeld: een wijnbar voor 40 personen, 2 uur, kost 40 × € 37,50 = € 1.500 inclusief btw.",
+      "Rekenvoorbeeld: een wijnbar voor 40 personen, 2 uur, kost 40 × € 29,50 = € 1.180 inclusief btw.",
       REIS,
       REACTIE,
     ],

@@ -67,7 +67,7 @@ const diensten: Dienst[] = [
     alt: "Luxe wijnbar",
     icoon: <WijnGlasIcon width="24" height="34" stroke={ACCENT} />,
     reveal: "0",
-    prijs: "vanaf € 37,50 p.p.",
+    prijs: "vanaf € 29,50 p.p.",
     href: "/wijnbar",
   },
   {
