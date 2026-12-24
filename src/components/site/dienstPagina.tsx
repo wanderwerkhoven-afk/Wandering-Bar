@@ -129,14 +129,14 @@ export const DIENSTEN: Record<DienstSleutel, DienstData> = {
       {
         naam: "Kleine groep",
         prijs: "€ 39,50 p.p.",
-        voorWie: "Voor groepen van 10 tot 20 deelnemers.",
+        voorWie: "Voor groepen van 10 tot 19 deelnemers.",
         punten: ["3 cocktails per persoon", "1,5 tot 2 uur begeleiding", "Alle ingrediënten en tools inbegrepen", "Receptenkaarten voor thuis"],
         uitgelicht: true,
       },
       {
         naam: "Grote groep",
         prijs: "€ 34,50 p.p.",
-        voorWie: "Vanaf 21 deelnemers.",
+        voorWie: "Voor groepen van 20 tot 30 deelnemers.",
         punten: ["3 cocktails per persoon", "Extra bartender bij grote groepen", "Alle ingrediënten en tools inbegrepen", "Receptenkaarten voor thuis"],
       },
       {
@@ -155,7 +155,7 @@ export const DIENSTEN: Record<DienstSleutel, DienstData> = {
       {
         vraag: "Hoeveel deelnemers kunnen meedoen?",
         antwoord:
-          "Vanaf circa 10 deelnemers tot grote groepen. Bij meer dan 20 deelnemers zetten we een extra bartender in, zodat iedereen aan de beurt komt.",
+          "Van 10 tot 30 deelnemers. Vanaf 20 deelnemers zetten we een extra bartender in, zodat iedereen aan de beurt komt. Grotere groep? Vraag naar de mogelijkheden.",
       },
       {
         vraag: "Moet iedereen alcohol drinken?",
